@@ -1,0 +1,1 @@
+1. A segunda e a terceira árvores são AVL, pois em qualquer nó pego a diferença entre o número de nós do lado direito e esquerdo não são maiores que 1.

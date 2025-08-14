@@ -1,0 +1,38 @@
+ a) 11
+
+ b) 7
+
+ c) não
+
+ d) Pelo DFW, pois o peso somado fica 572, enquanto ir direto para o LAX é 611
+
+ e) 
+
+    | SFO  JFK  BOS  ORD  LAX  DFW  MIA
+----------------------------------------
+SFO|  0    0    0    0    0    0    0
+JFK|  1    0    0    0    0    1    1
+BOS|  0    1    0    0    0    0    1
+ORD|  0    0    0    0    0    1    0
+LAX|  0    0    0    1    0    0    0
+DFW|  0    0    0    1    1    0    0
+MIA|  0    0    0    0    1    1    0
+
+
+f)	SFO: []
+	JFK: [SFO, DFW, MIA]
+	BOS: [JFK, MIA]
+	ORD: [DFW]
+	LAX: [ORD]
+	DFW: [LAX, ORD]
+	MIA: [LAX, DFW]
+
+g) 
+
+JFK -- BOS (35)
+ |      |
+SFO -- ORD (877)
+ |      |
+LAX -- DFW (49)
+ |
+MIA (523)

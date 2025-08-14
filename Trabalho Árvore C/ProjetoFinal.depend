@@ -1,0 +1,20 @@
+# depslib dependency file v1.0
+1630254678 source:c:\users\user\desktop\projetofinal\projetofinal\main.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<locale.h>
+	"ArvoreGenerica.h"
+	"ArvoreGenerica.c"
+
+1630005445 c:\users\user\desktop\projetofinal\projetofinal\arvoregenerica.h
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+
+1630010928 c:\users\user\desktop\projetofinal\projetofinal\arvoregenerica.c
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	"ArvoreGenerica.h"
+

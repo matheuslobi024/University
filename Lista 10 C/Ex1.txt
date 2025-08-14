@@ -1,0 +1,27 @@
+a) Um subgrafo é um conjunto de vértices e arestas que faz parte de um grafo maior. Em termos mais simples, se você tem um grafo, pode escolher alguns de seus vértices e as arestas correspondentes que os conectam para formar um subconjunto menor, que é chamado de subgrafo.
+
+b) Um grafo bipartido é um tipo especial de grafo cujo conjunto de vértices pode ser dividido em dois conjuntos distintos, de modo que todas as arestas do grafo conectam vértices de conjuntos diferentes. Em outras palavras, não há arestas conectando vértices dentro do mesmo conjunto.
+
+c) Um grafo é considerado conexo se existe pelo menos um caminho entre cada par de vértices no grafo. Em outras palavras, não importa quais dois vértices você escolha no grafo, sempre haverá uma maneira de ir de um vértice para o outro seguindo as arestas do grafo. Se um grafo não é conexo, é chamado de grafo desconexo.
+
+d) Dois grafos são considerados isomorfos se puderem ser reorganizados (ou seja, ter seus vértices permutados) de tal forma que se tornem grafos idênticos.
+
+   A
+  / \
+ B - C
+
+   X
+  / \
+ Y - Z
+
+e) Um grafo Hamiltoniano é um tipo especial de grafo no qual existe um ciclo que visita cada vértice exatamente uma vez e retorna ao vértice inicial. Esse ciclo é chamado de ciclo Hamiltoniano. Um grafo Hamiltoniano é, portanto, um grafo que possui um percurso fechado que passa por todos os vértices sem repeti-los.
+
+A -- B
+|    |
+C -- D
+
+f) Um grafo Euleriano é um tipo especial de grafo no qual existe um circuito Euleriano, um circuito fechado que percorre cada aresta do grafo exatamente uma vez. Um circuito Euleriano começa e termina no mesmo vértice. Se um grafo contém um circuito Euleriano, ele é chamado de grafo Euleriano.
+
+A -- B
+|    |
+C -- D

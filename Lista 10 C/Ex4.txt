@@ -1,0 +1,73 @@
+a) A função cria_Grafo tem como objetivo alocar dinamicamente a estrutura do grafo e suas matrizes de adjacências, levando em consideração o número de vértices, o grau máximo e se o grafo é ponderado.
+
+	// Inicialização dos campos da estrutura do grafo
+        int i;
+        gr->nro_vertices = nro_vertices;
+        gr->grau_max = grau_max;
+        gr->eh_ponderado = (eh_ponderado != 0) ? 1 : 0;
+        gr->grau = (int*) calloc(nro_vertices, sizeof(int));
+
+    // Alocação da matriz de arestas
+        gr->arestas = (int**) malloc(nro_vertices * sizeof(int*));
+        for(i=0; i<nro_vertices; i++)
+            gr->arestas[i] = (int*) malloc(grau_max * sizeof(int));
+
+    // Verifica se o grafo é ponderado e aloca a matriz de pesos
+        if(gr->eh_ponderado){
+            gr->pesos = (float**) malloc(nro_vertices * sizeof(float*));
+            for(i=0; i<nro_vertices; i++)
+                gr->pesos[i] = (float*) malloc(grau_max * sizeof(float));
+        }
+
+
+b) A função libera_Grafo é responsável por liberar a memória alocada dinamicamente para a estrutura do grafo e suas matrizes de adjacências.
+	
+	// Libera a matriz de arestas
+        for(i=0; i<gr->nro_vertices; i++)
+            free(gr->arestas[i]);
+        free(gr->arestas);
+
+    // Libera a matriz de pesos (se o grafo for ponderado)
+        if(gr->eh_ponderado){
+            for(i=0; i<gr->nro_vertices; i++)
+                free(gr->pesos[i]);
+            free(gr->pesos);
+        }
+
+    // Libera o vetor de graus
+        free(gr->grau);
+
+    // Libera a estrutura do grafo
+        free(gr);
+
+c) A função insereAresta é responsável por inserir uma aresta no grafo, atualizando a matriz de adjacências e, se o grafo for ponderado, a matriz de pesos.
+
+	// Atualiza a matriz de adjacências e, se for ponderado, a matriz de pesos
+    	gr->arestas[orig][gr->grau[orig]] = dest;
+    	if(gr->eh_ponderado)
+        	gr->pesos[orig][gr->grau[orig]] = peso;
+    	gr->grau[orig]++;
+
+    // Se não for um grafo direcionado, chama a função novamente invertendo orig e dest
+    	if(eh_digrafo == 0)
+        	insereAresta(gr, dest, orig, 1, peso);
+
+d) A função removeAresta é responsável por remover uma aresta do grafo, atualizando a matriz de adjacências e, se o grafo for ponderado, a matriz de pesos.
+
+	// Procura pela aresta na matriz de adjacências
+    	while(i < gr->grau[orig] && gr->arestas[orig][i] != dest)
+        	i++;
+
+    // Se a aresta não for encontrada, retorna 0
+    	if(i == gr->grau[orig])
+        	return 0;
+
+    // Atualiza a matriz de adjacências e, se for ponderado, a matriz de pesos
+    	gr->grau[orig]--;
+    	gr->arestas[orig][i] = gr->arestas[orig][gr->grau[orig]];
+    	if(gr->eh_ponderado)
+        	gr->pesos[orig][i] = gr->pesos[orig][gr->grau[orig]];
+
+    // Se não for um grafo direcionado, chama a função novamente invertendo orig e dest
+    	if(eh_digrafo == 0)
+        	removeAresta(gr, dest, orig, 1);
